@@ -1,0 +1,118 @@
+{
+  "name": "@fae-suite/charts-core",
+  "version": "0.1.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/1F43/fae-charts.git",
+    "directory": "packages/core"
+  },
+  "homepage": "https://github.com/1F43/fae-charts/tree/main/packages/core#readme",
+  "bugs": {
+    "url": "https://github.com/1F43/fae-charts/issues"
+  },
+  "description": "Shared chart data, scales, navigation, selection, theming and canvas rendering.",
+  "license": "MIT",
+  "keywords": [
+    "charts",
+    "data-visualization",
+    "typescript",
+    "scales",
+    "canvas"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "files": [
+    "dist",
+    "styles"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./data": {
+      "types": "./dist/data/index.d.ts",
+      "import": "./dist/data/index.js"
+    },
+    "./scales": {
+      "types": "./dist/scales/index.d.ts",
+      "import": "./dist/scales/index.js"
+    },
+    "./interaction": {
+      "types": "./dist/interaction/index.d.ts",
+      "import": "./dist/interaction/index.js"
+    },
+    "./loading": {
+      "types": "./dist/loading/index.d.ts",
+      "import": "./dist/loading/index.js"
+    },
+    "./rendering": {
+      "types": "./dist/rendering/index.d.ts",
+      "import": "./dist/rendering/index.js"
+    },
+    "./runtime": {
+      "types": "./dist/runtime/ChartRuntime.d.ts",
+      "import": "./dist/runtime/ChartRuntime.js"
+    },
+    "./tooltip": {
+      "types": "./dist/tooltip/index.d.ts",
+      "import": "./dist/tooltip/index.js"
+    },
+    "./theme": {
+      "types": "./dist/theme/index.d.ts",
+      "import": "./dist/theme/index.js"
+    },
+    "./chart.css": "./styles/chart.css",
+    "./localization": {
+      "types": "./dist/localization/index.d.ts",
+      "import": "./dist/localization/index.js"
+    },
+    "./styles.css": "./styles/chart.css",
+    "./legend": {
+      "types": "./dist/interaction/legend.d.ts",
+      "import": "./dist/interaction/legend.js"
+    },
+    "./legend.css": "./styles/chart.css",
+    "./range-navigator": {
+      "types": "./dist/interaction/rangeNavigator.d.ts",
+      "import": "./dist/interaction/rangeNavigator.js"
+    },
+    "./range-navigator.css": "./styles/chart.css",
+    "./chart-panes": {
+      "types": "./dist/interaction/PaneStack.d.ts",
+      "import": "./dist/interaction/PaneStack.js"
+    },
+    "./chart-panes.css": "./styles/chart.css",
+    "./reader": {
+      "types": "./dist/interaction/ChartReader.d.ts",
+      "import": "./dist/interaction/ChartReader.js"
+    },
+    "./reader.css": "./styles/chart.css",
+    "./interaction-tools": {
+      "types": "./dist/interaction/interactionTools.d.ts",
+      "import": "./dist/interaction/interactionTools.js"
+    },
+    "./interaction-tools.css": "./styles/chart.css",
+    "./model-canvas": {
+      "types": "./dist/canvas/mountModelCanvas.d.ts",
+      "import": "./dist/canvas/mountModelCanvas.js"
+    },
+    "./model-canvas.css": "./styles/chart.css",
+    "./tooltip.css": "./styles/chart.css"
+  },
+  "scripts": {
+    "build": "tsc -b",
+    "prepack": "npm run build",
+    "prebuild": "node ../../scripts/check-source.mjs && node ../../scripts/clean-dist.mjs",
+    "test": "tsc -b && vitest run --root ../.. packages/core/test --maxWorkers=2",
+    "check:source": "node ../../scripts/check-source.mjs",
+    "pretest": "node ../../scripts/check-source.mjs",
+    "postbuild": "node ../../scripts/check-source.mjs --output"
+  },
+  "types": "./dist/index.d.ts"
+}

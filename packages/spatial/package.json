@@ -1,0 +1,86 @@
+{
+  "name": "@fae-suite/charts-spatial",
+  "version": "0.1.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/1F43/fae-charts.git",
+    "directory": "packages/spatial"
+  },
+  "homepage": "https://github.com/1F43/fae-charts/tree/main/packages/spatial#readme",
+  "bugs": {
+    "url": "https://github.com/1F43/fae-charts/issues"
+  },
+  "description": "Native 3D charts, surfaces, vector fields and volumes for Canvas and WebGL 2.",
+  "license": "MIT",
+  "keywords": [
+    "charts",
+    "3d",
+    "webgl2",
+    "surface-plot",
+    "data-visualization",
+    "typescript"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "files": [
+    "logo.svg",
+    "dist",
+    "styles"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    "./logo.svg": "./logo.svg",
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./styles.css": "./styles/chart.css",
+    "./tooltip.css": "./styles/chart.css",
+    "./canvas": {
+      "types": "./dist/createSpatialChart.d.ts",
+      "import": "./dist/createSpatialChart.js"
+    },
+    "./canvas.css": "./styles/chart.css",
+    "./surface": {
+      "types": "./dist/surface.d.ts",
+      "import": "./dist/surface.js"
+    },
+    "./surface.css": "./styles/chart.css",
+    "./fields": {
+      "types": "./dist/fields.d.ts",
+      "import": "./dist/fields.js"
+    },
+    "./fields.css": "./styles/chart.css",
+    "./webgl": {
+      "types": "./dist/WebGL2SpatialRenderer.d.ts",
+      "import": "./dist/WebGL2SpatialRenderer.js"
+    },
+    "./webgl.css": "./styles/chart.css",
+    "./model": {
+      "types": "./dist/SpatialChartModel.d.ts",
+      "import": "./dist/SpatialChartModel.js"
+    },
+    "./math": {
+      "types": "./dist/SpatialMath.d.ts",
+      "import": "./dist/SpatialMath.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -b",
+    "prepack": "npm run build",
+    "prebuild": "node ../../scripts/check-source.mjs && node ../../scripts/clean-dist.mjs",
+    "test": "tsc -b && vitest run --root ../.. packages/spatial/test --maxWorkers=2",
+    "check:source": "node ../../scripts/check-source.mjs",
+    "pretest": "node ../../scripts/check-source.mjs",
+    "postbuild": "node ../../scripts/check-source.mjs --output"
+  },
+  "dependencies": {
+    "@fae-suite/core": "^0.1.0",
+    "@fae-suite/charts-core": "0.1.0"
+  },
+  "types": "./dist/index.d.ts"
+}

@@ -1,0 +1,52 @@
+/** Controls keyboard focus, responsive layout, and layout for gallery. */
+
+:root {
+  color-scheme: light;
+  --surface-primary: #fff;
+  --surface-secondary: #f3f3f8;
+  --surface-elevated: #fff;
+  --text-primary: #272437;
+  --text-secondary: #625f74;
+  --border-color: #dedde8;
+  --accent-color: #7460c9;
+  --success-color: #247f79;
+  --danger-color: #ba506b;
+  --warning-color: #ad7235;
+  --chart-auxiliary: #5782ba;
+  --card-radius: 10px;
+  --corner-radius: 6px;
+  --font-family-base: "Segoe UI", system-ui, sans-serif;
+  --panel-padding: 20px;
+  --shadow-medium: 0 5px 18px rgb(42 31 72 / 8%);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --surface-primary: #25242e;
+    --surface-secondary: #191821;
+    --surface-elevated: #33323e;
+    --text-primary: #f2eff9;
+    --text-secondary: #b6b1c5;
+    --border-color: #44414f;
+    --accent-color: #ac97ef;
+    --success-color: #65bbad;
+    --danger-color: #e7829b;
+    --warning-color: #dfac72;
+    --chart-auxiliary: #8daee1;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--surface-secondary); color: var(--text-primary); font: 14px var(--font-family-base); }
+main { max-width: 1600px; margin: auto; padding: clamp(16px, 2vw, 32px);
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+h1 { grid-column: 1/-1; margin: 0 0 6px; font-size: 26px; font-weight: 650; }
+article { min-width: 0; background: var(--surface-primary); border: 1px solid var(--border-color);
+  border-radius: var(--chart-surface-radius, min(8px, var(--card-radius))); padding: var(--panel-padding); box-shadow: var(--shadow-medium); }
+h2 { margin: 0 0 8px; font-size: 16px; font-weight: 620; }
+.plot { height: 216px; min-width: 0; }
+.plot:focus-visible { outline: 2px solid var(--focus-ring, var(--border-color)); outline-offset: 2px; border-radius: var(--corner-radius); }
+.detail { width: min(940px, 95vw); margin: 18px auto; }
+.detail h2 { font-size: 24px; }
+.detail p { margin: 0 0 var(--panel-padding); color: var(--text-secondary); }
+@media (max-width: 1100px) { main { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 580px) { main { grid-template-columns: 1fr; } }

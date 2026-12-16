@@ -1,0 +1,43 @@
+{
+  "name": "@fae-suite/charts-workspace",
+  "private": true,
+  "description": "Workspace for shared chart primitives, Cartesian plots and 3D visualizations.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/1F43/fae-charts.git"
+  },
+  "homepage": "https://github.com/1F43/fae-charts#readme",
+  "bugs": {
+    "url": "https://github.com/1F43/fae-charts/issues"
+  },
+  "keywords": [
+    "charts",
+    "data-visualization",
+    "typescript"
+  ],
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build -w @fae-suite/charts-core && npm run build -w @fae-suite/charts-cartesian && npm run build -w @fae-suite/charts-spatial",
+    "test": "npm run build && node --test test/*.test.mjs && vitest run --maxWorkers=2",
+    "test:browser": "npm run build && node test/browser.mjs",
+    "typecheck": "npm run build -w @fae-suite/charts-core && tsc --noEmit -p packages/cartesian && tsc --noEmit -p packages/spatial",
+    "check:package": "npm run build && node test/package.mjs",
+    "check:source": "node scripts/check-source.mjs",
+    "prebuild": "node scripts/sync-versions.mjs --check && node scripts/check-source.mjs",
+    "version": "node scripts/sync-versions.mjs"
+  },
+  "devDependencies": {
+    "@fae-suite/core": "0.1.0",
+    "jsdom": "29.1.1",
+    "playwright-core": "1.65.2",
+    "typescript": "5.9.3",
+    "vite": "8.4.4",
+    "vitest": "4.1.12"
+  },
+  "files": [],
+  "version": "0.1.0"
+}

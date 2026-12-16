@@ -1,0 +1,284 @@
+/** Styles the shared chart surfaces and controls. */
+
+@layer chart-defaults {
+  :where([animation-enabled="false"]) { --animation-enabled: 0; }
+  :where([animation-enabled="true"]) { --animation-enabled: 1; }
+  :where(:root) {
+    --chart-default-navigator-gap: 0.25em;
+    --chart-default-navigator-padding: 0.6em;
+    --chart-default-border-width: 1px;
+    --chart-default-corner-radius: 0.5em;
+    --chart-default-navigator-margin: 0.4em;
+    --chart-default-mark-radius: 3px;
+    --chart-default-navigator-handle-width: 0.8em;
+    --chart-default-ui-control-height: 2em;
+    --chart-default-navigator-grip-width: 0.14em;
+    --chart-default-motion-fast: 150ms;
+    --chart-default-navigator-hover-brightness: 1.14;
+    --chart-default-focus-ring-width: 2px;
+    --chart-default-focus-ring-offset-small: 1px;
+    --chart-default-tooltip-padding: 0.375em;
+    --chart-default-font-family: system-ui, sans-serif;
+    --chart-default-font-size: 1rem;
+    --chart-default-line-height-compact: 1.25;
+    --chart-default-tooltip-row-gap: 0.15em;
+    --chart-default-tooltip-min-width: 12ch;
+    --chart-default-tooltip-max-width: 32ch;
+    --chart-default-tooltip-offset: 0.75em;
+    --chart-default-font-weight-semibold: 600;
+    --chart-default-content-gap: 0.5em;
+    --chart-default-legend-swatch-size: 0.65em;
+    --chart-default-legend-swatch-radius: 0.18em;
+    --chart-default-font-weight-bold: 700;
+    --chart-default-legend-inset: 0.5em;
+    --chart-default-legend-edge-gap: 0.3em;
+    --chart-default-legend-item-gap: 0.4em;
+    --chart-default-legend-item-padding: 0.15em 0.65em;
+    --chart-default-legend-pressed-opacity: 0.7;
+    --chart-default-subtle-opacity: 0.35;
+    --chart-default-disabled-opacity: 0.55;
+  }
+}
+
+[data-chart-drawing] { cursor: crosshair !important; }
+
+.chart-range-navigator[hidden] { display: none; }
+.chart-range-navigator {
+  overflow: clip;
+  display: grid;
+  gap: var(--chart-navigator-gap, var(--popup-padding, var(--chart-default-navigator-gap)));
+  padding: var(--chart-navigator-padding, var(--panel-padding, var(--chart-default-navigator-padding)));
+  border: var(--chart-axis-stroke-width, var(--border-width, var(--chart-default-border-width))) solid var(--chart-border, var(--border-color, GrayText));
+  border-radius: var(--chart-surface-radius, var(--corner-radius, var(--chart-default-corner-radius)));
+  background: var(--chart-background, var(--surface-primary, Canvas));
+  margin-block-start: var(--card-gap, var(--chart-default-navigator-margin));
+}
+.chart-range-overview {
+  --_accent: var(--chart-gesture-stroke, var(--chart-accent, Highlight));
+  --_stroke: var(--chart-gesture-stroke-width, var(--chart-axis-stroke-width, var(--border-width, var(--chart-default-border-width))));
+  --_radius: var(--chart-gesture-radius, var(--corner-radius, var(--ui-control-radius, var(--chart-mark-radius, var(--chart-default-mark-radius)))));
+  --_handle: var(--chart-navigator-handle-width, var(--chart-default-navigator-handle-width));
+  --_hit: var(--chart-navigator-hit-width, var(--ui-control-height, var(--chart-default-ui-control-height)));
+  position: relative;
+  margin-inline: calc(var(--_handle) / 2);
+  block-size: var(--chart-navigator-height, calc(1.5 * var(--ui-control-height, var(--chart-default-ui-control-height))));
+  background: var(--chart-surface, var(--surface-secondary, Canvas));
+  border-radius: var(--_radius);
+  touch-action: none;
+  user-select: none;
+  cursor: pointer;
+}
+.chart-range-overview canvas { display: block; inline-size: 100%; block-size: 100%; border-radius: inherit; }
+.chart-range-window {
+  position: absolute;
+  inset: 0 auto 0 var(--range-start, 0%);
+  width: var(--range-width, 100%);
+  border-radius: var(--_radius);
+  background: var(--chart-navigator-window, color-mix(in srgb, var(--chart-accent, Highlight) 15%, transparent));
+  box-shadow: inset 0 0 0 var(--_stroke) var(--chart-gesture-stroke, var(--chart-border, var(--border-color, GrayText)));
+  cursor: grab;
+}
+.chart-range-handle {
+  position: absolute;
+  inset-block: 0;
+  display: grid;
+  place-items: center;
+  width: calc(var(--_hit) / 2 + min(33%, var(--_hit) / 2));
+  cursor: ew-resize;
+  outline: none;
+  --_outset: calc(var(--_hit) / 2 + max(0px, var(--_handle) / 2 - 45%));
+}
+.chart-range-handle[data-edge='start'] { left: calc(-1 * var(--_outset)); }
+.chart-range-handle[data-edge='end'] { right: calc(-1 * var(--_outset)); }
+.chart-range-handle[data-edge='start']::before { left: calc((var(--_hit) - var(--_handle)) / 2); }
+.chart-range-handle[data-edge='end']::before { right: calc((var(--_hit) - var(--_handle)) / 2); }
+.chart-range-handle::before {
+  position: absolute;
+  pointer-events: none;
+  content: '';
+  inline-size: var(--_handle);
+  block-size: min(100%, var(--chart-navigator-handle-height, var(--ui-control-height, var(--chart-default-ui-control-height))));
+  border-radius: var(--chart-navigator-handle-radius, var(--_radius));
+  background: linear-gradient(var(--chart-navigator-grip, var(--text-on-accent, HighlightText)) 0 0)
+    center / var(--chart-navigator-grip-width, var(--chart-default-navigator-grip-width)) var(--chart-navigator-grip-height, 45%) no-repeat
+    var(--chart-navigator-handle, var(--_accent));
+  transition: filter calc(var(--chart-animation-update-duration, var(--motion-fast, var(--chart-default-motion-fast))) * var(--animation-enabled, 1)) var(--motion-easing, ease-out);
+}
+.chart-range-handle:is(:hover,:focus-visible)::before,
+.chart-range-overview[data-drag='start'] [data-edge='start']::before,
+.chart-range-overview[data-drag='end'] [data-edge='end']::before {
+  filter: brightness(var(--chart-navigator-hover-brightness, var(--chart-default-navigator-hover-brightness)));
+}
+.chart-range-handle:focus-visible::before {
+  outline: var(--chart-focus-width, var(--focus-ring-width, var(--chart-default-focus-ring-width))) solid var(--chart-focus-color, var(--focus-ring, var(--chart-border, GrayText)));
+  outline-offset: var(--chart-focus-offset, var(--focus-ring-offset-small, var(--chart-default-focus-ring-offset-small)));
+}
+.chart-range-overview[data-drag='pan'] { cursor: grabbing; }
+.chart-range-overview:is([data-drag='start'],[data-drag='end']) { cursor: ew-resize; }
+@media (prefers-reduced-motion: reduce) {
+  .chart-range-handle::before { transition: none; }
+}
+
+.chart-tooltip {
+  border-radius: var(--chart-tooltip-radius, var(--corner-radius, var(--chart-default-corner-radius))) !important;
+  box-shadow: var(--chart-tooltip-shadow, var(--shadow-medium, none)) !important;
+  border: var(--chart-tooltip-border-width, var(--border-width, var(--chart-default-border-width))) solid var(--chart-tooltip-border, var(--chart-border, var(--border-color, GrayText))) !important;
+  padding: var(--chart-tooltip-padding, var(--popup-padding, var(--chart-default-tooltip-padding))) !important;
+  font-family: var(--chart-tooltip-font-family, var(--chart-font-family, var(--font-family-base, var(--chart-default-font-family)))) !important;
+  font-size: var(--chart-tooltip-font-size, var(--chart-font-size, var(--font-size, var(--chart-default-font-size)))) !important;
+  line-height: var(--chart-tooltip-line-height, var(--line-height-compact, var(--chart-default-line-height-compact))) !important;
+  background: var(--chart-tooltip-background, var(--surface-elevated, var(--chart-surface, Canvas))) !important;
+  color: var(--chart-tooltip-text, var(--chart-text, var(--text-primary, CanvasText))) !important;
+}
+
+.chart-tooltip *,
+.chart-tooltip *::before,
+.chart-tooltip *::after {
+  font-family: var(--chart-tooltip-font-family, var(--chart-font-family, var(--font-family-base, var(--chart-default-font-family)))) !important;
+  font-size: inherit !important;
+}
+
+.chart-tooltip:not(.chart-tooltip__overlay) div {
+  line-height: inherit !important;
+  margin-block: 0 !important;
+}
+.chart-tooltip:not(.chart-tooltip__overlay) div + div {
+  margin-block-start: var(--chart-tooltip-row-gap, var(--chart-default-tooltip-row-gap)) !important;
+}
+
+.chart-tooltip__overlay {
+  position: absolute;
+  z-index: var(--chart-tooltip-z-index, 24);
+  display: grid;
+  gap: var(--chart-tooltip-row-gap, var(--chart-default-tooltip-row-gap));
+  min-width: min(100%, var(--chart-tooltip-min-width, var(--chart-default-tooltip-min-width)));
+  max-width: min(var(--chart-tooltip-max-width, var(--chart-default-tooltip-max-width)), calc(100% - 2 * var(--chart-tooltip-offset, var(--chart-default-tooltip-offset))));
+  pointer-events: none;
+  inset: 0 auto auto 0;
+  width: max-content;
+  max-height: calc(100% - 2 * var(--chart-tooltip-offset, var(--chart-default-tooltip-offset)));
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  box-sizing: border-box;
+}
+
+.chart-tooltip__title {
+  margin: 0;
+  color: var(--chart-tooltip-text-muted, var(--chart-text-muted, var(--text-secondary, GrayText)));
+  font-weight: var(--chart-tooltip-title-weight, var(--font-weight-semibold, var(--chart-default-font-weight-semibold)));
+}
+
+.chart-tooltip__row {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--chart-tooltip-content-gap, var(--card-gap, var(--chart-default-content-gap)));
+  min-width: 0;
+}
+
+.chart-tooltip__swatch {
+  width: var(--chart-legend-swatch-size, var(--chart-default-legend-swatch-size));
+  height: var(--chart-legend-swatch-size, var(--chart-default-legend-swatch-size));
+  flex: 0 0 var(--chart-legend-swatch-size, var(--chart-default-legend-swatch-size));
+  border-radius: var(--chart-legend-swatch-radius, var(--chart-default-legend-swatch-radius));
+}
+
+.chart-tooltip__name {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--chart-tooltip-text-muted, var(--chart-text-muted, var(--text-secondary, GrayText)));
+}
+
+.chart-tooltip__value {
+  color: var(--chart-tooltip-text, var(--chart-text, var(--text-primary, CanvasText)));
+  font-weight: var(--chart-tooltip-value-weight, var(--font-weight-bold, var(--chart-default-font-weight-bold)));
+  font-variant-numeric: tabular-nums;
+}
+
+.chart-series-legend-frame {
+  position: absolute;
+  z-index: var(--chart-legend-z-index, 1);
+  inset-inline: var(--chart-legend-inset, var(--panel-padding, var(--chart-default-legend-inset)));
+  inset-block-start: var(--chart-legend-edge-gap, var(--popup-padding, var(--chart-default-legend-edge-gap)));
+  overflow: hidden;
+  pointer-events: none;
+}
+.chart-series-legend-frame[data-position='bottom'] {
+  inset-block: auto var(--chart-legend-edge-gap, var(--popup-padding, var(--chart-default-legend-edge-gap)));
+}
+.chart-series-legend {
+  display: flex;
+  inline-size: max-content;
+  max-inline-size: 100%;
+  margin-inline: auto;
+  gap: var(--chart-legend-gap, var(--card-gap, var(--chart-default-content-gap)));
+  overflow-x: auto;
+  pointer-events: auto;
+}
+.chart-series-legend button {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  gap: var(--chart-legend-item-gap, var(--popup-padding, var(--chart-default-legend-item-gap)));
+  padding: var(--chart-legend-item-padding, var(--chart-default-legend-item-padding));
+  border: 0;
+  color: var(--chart-text, var(--text-primary, CanvasText));
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+.chart-series-legend button::before {
+  content: '';
+  inline-size: var(--chart-legend-swatch-size, var(--chart-default-legend-swatch-size));
+  block-size: var(--chart-legend-swatch-size, var(--chart-default-legend-swatch-size));
+  border-radius: var(--chart-legend-swatch-radius, var(--chart-default-legend-swatch-radius));
+  background: var(--series-color);
+}
+.chart-series-legend button[aria-pressed="false"] { color: var(--chart-legend-muted, var(--chart-text-muted, GrayText)); }
+.chart-series-legend button:hover:enabled { color: var(--chart-legend-hover-text, var(--chart-accent, Highlight)); }
+.chart-series-legend button:active:enabled { opacity: var(--chart-legend-pressed-opacity, var(--chart-default-legend-pressed-opacity)); }
+.chart-series-legend button[aria-pressed="false"]::before { opacity: var(--chart-legend-inactive-swatch-opacity, var(--subtle-opacity, var(--chart-default-subtle-opacity))); }
+.chart-series-legend button:disabled { opacity: var(--chart-legend-disabled-opacity, var(--disabled-opacity, var(--chart-default-disabled-opacity))); cursor: default; }
+.chart-series-legend button:focus-visible { outline: var(--chart-focus-width, var(--focus-ring-width, var(--chart-default-focus-ring-width))) solid var(--chart-focus-color, var(--focus-ring, var(--chart-border, GrayText))); outline-offset: calc(-1 * var(--chart-focus-width, var(--focus-ring-width, var(--chart-default-focus-ring-width)))); }
+@media (prefers-reduced-motion: no-preference) {
+  .chart-series-legend button, .chart-series-legend button::before {
+    transition-property: opacity, color;
+    transition-duration: calc(var(--chart-legend-duration, var(--chart-animation-update-duration, var(--motion-fast, var(--chart-default-motion-fast)))) * var(--animation-enabled, 1));
+    transition-timing-function: var(--motion-easing, ease-out);
+  }
+}
+
+.chart-pane-divider {
+  position: absolute;
+  inset-inline: 0;
+  transform: translateY(-50%);
+  z-index: var(--chart-pane-divider-z-index, 5);
+  --ui-segment-color: var(--chart-pane-grip-color, transparent);
+  --ui-resize-highlight: var(--chart-pane-divider-active, var(--splitter-active-color, var(--chart-accent, Highlight)));
+  --focus-ring: var(--chart-focus-color, var(--chart-border, var(--border-color, GrayText)));
+}
+.chart-pane-divider:empty { pointer-events: none; }
+.chart-pane-divider::before {
+  --_chart-pane-divider-fade: min(18%, calc(2 * var(--panel-padding, var(--chart-default-content-gap))));
+  --_chart-pane-divider-end: rgb(0 0 0 / calc(1 - var(--subtle-opacity, var(--chart-default-subtle-opacity))));
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: -1;
+  pointer-events: none;
+  height: var(--_chart-pane-gap);
+  border-radius: var(--corner-radius, var(--chart-default-corner-radius));
+  background: var(--chart-pane-divider-color, var(--chart-border, var(--border-color, ButtonFace)));
+  mask-image: linear-gradient(to right,
+    var(--_chart-pane-divider-end), black var(--_chart-pane-divider-fade),
+    black calc(100% - var(--_chart-pane-divider-fade)), var(--_chart-pane-divider-end));
+}
+.chart-pane {
+  position: absolute;
+  inset-inline: 0;
+  overflow: clip;
+}

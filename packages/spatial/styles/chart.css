@@ -1,0 +1,4 @@
+/** Loads scroll and chart styles used by this entry point. */
+
+@import '@fae-suite/core/scroll.css';
+@import '@fae-suite/charts-core/chart.css';

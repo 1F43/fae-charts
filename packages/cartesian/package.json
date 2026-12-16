@@ -1,0 +1,182 @@
+{
+  "name": "@fae-suite/charts-cartesian",
+  "version": "0.1.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/1F43/fae-charts.git",
+    "directory": "packages/cartesian"
+  },
+  "homepage": "https://github.com/1F43/fae-charts/tree/main/packages/cartesian#readme",
+  "bugs": {
+    "url": "https://github.com/1F43/fae-charts/issues"
+  },
+  "description": "Streaming Cartesian charts with optional heatmap and native canvas dashboard modules.",
+  "license": "MIT",
+  "keywords": [
+    "charts",
+    "cartesian",
+    "streaming-data",
+    "heatmap",
+    "canvas",
+    "typescript"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "files": [
+    "logo.svg",
+    "dist",
+    "styles"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    "./logo.svg": "./logo.svg",
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./heatmap": {
+      "types": "./dist/heatmap/index.d.ts",
+      "import": "./dist/heatmap/index.js"
+    },
+    "./tooltip.css": "./styles/tooltip.css",
+    "./ohlc": {
+      "types": "./dist/ohlc/index.d.ts",
+      "import": "./dist/ohlc/index.js"
+    },
+    "./dashboard": {
+      "types": "./dist/dashboard/index.d.ts",
+      "import": "./dist/dashboard/index.js"
+    },
+    "./dashboard/options": {
+      "types": "./dist/dashboard/options.d.ts",
+      "import": "./dist/dashboard/options.js"
+    },
+    "./dashboard/modular": {
+      "types": "./dist/dashboard/mount.d.ts",
+      "import": "./dist/dashboard/mount.js"
+    },
+    "./styles.css": "./styles/tooltip.css",
+    "./dashboard/category": {
+      "types": "./dist/dashboard/category.d.ts",
+      "import": "./dist/dashboard/category.js"
+    },
+    "./dashboard/category.css": "./styles/tooltip.css",
+    "./dashboard/histogram": {
+      "types": "./dist/dashboard/histogram.d.ts",
+      "import": "./dist/dashboard/histogram.js"
+    },
+    "./dashboard/histogram.css": "./styles/tooltip.css",
+    "./dashboard/intervals": {
+      "types": "./dist/dashboard/intervals.d.ts",
+      "import": "./dist/dashboard/intervals.js"
+    },
+    "./dashboard/intervals.css": "./styles/tooltip.css",
+    "./dashboard/band": {
+      "types": "./dist/dashboard/band.d.ts",
+      "import": "./dist/dashboard/band.js"
+    },
+    "./dashboard/band.css": "./styles/tooltip.css",
+    "./dashboard/bubble": {
+      "types": "./dist/dashboard/bubble.d.ts",
+      "import": "./dist/dashboard/bubble.js"
+    },
+    "./dashboard/bubble.css": "./styles/tooltip.css",
+    "./dashboard/box": {
+      "types": "./dist/dashboard/box.d.ts",
+      "import": "./dist/dashboard/box.js"
+    },
+    "./dashboard/box.css": "./styles/tooltip.css",
+    "./dashboard/statistics": {
+      "types": "./dist/dashboard/statistics.d.ts",
+      "import": "./dist/dashboard/statistics.js"
+    },
+    "./dashboard/statistics.css": "./styles/tooltip.css",
+    "./dashboard/waterfall": {
+      "types": "./dist/dashboard/waterfall.d.ts",
+      "import": "./dist/dashboard/waterfall.js"
+    },
+    "./dashboard/waterfall.css": "./styles/tooltip.css",
+    "./dashboard/pie": {
+      "types": "./dist/dashboard/pie.d.ts",
+      "import": "./dist/dashboard/pie.js"
+    },
+    "./dashboard/pie.css": "./styles/tooltip.css",
+    "./dashboard/polar": {
+      "types": "./dist/dashboard/polar.d.ts",
+      "import": "./dist/dashboard/polar.js"
+    },
+    "./dashboard/polar.css": "./styles/tooltip.css",
+    "./dashboard/radar": {
+      "types": "./dist/dashboard/radar.d.ts",
+      "import": "./dist/dashboard/radar.js"
+    },
+    "./dashboard/radar.css": "./styles/tooltip.css",
+    "./dashboard/baseline": {
+      "types": "./dist/dashboard/baseline.d.ts",
+      "import": "./dist/dashboard/baseline.js"
+    },
+    "./dashboard/baseline.css": "./styles/tooltip.css",
+    "./dashboard/scatter": {
+      "types": "./dist/dashboard/scatter.d.ts",
+      "import": "./dist/dashboard/scatter.js"
+    },
+    "./dashboard/scatter.css": "./styles/tooltip.css",
+    "./dashboard/gauge": {
+      "types": "./dist/dashboard/gauge.d.ts",
+      "import": "./dist/dashboard/gauge.js"
+    },
+    "./dashboard/gauge.css": "./styles/tooltip.css",
+    "./dashboard/funnel": {
+      "types": "./dist/dashboard/funnel.d.ts",
+      "import": "./dist/dashboard/funnel.js"
+    },
+    "./dashboard/funnel.css": "./styles/tooltip.css",
+    "./dashboard/hierarchy": {
+      "types": "./dist/dashboard/hierarchy.d.ts",
+      "import": "./dist/dashboard/hierarchy.js"
+    },
+    "./dashboard/hierarchy.css": "./styles/tooltip.css",
+    "./dashboard/sankey": {
+      "types": "./dist/dashboard/sankey.d.ts",
+      "import": "./dist/dashboard/sankey.js"
+    },
+    "./dashboard/sankey.css": "./styles/tooltip.css",
+    "./dashboard/map": {
+      "types": "./dist/dashboard/map.d.ts",
+      "import": "./dist/dashboard/map.js"
+    },
+    "./dashboard/map.css": "./styles/tooltip.css",
+    "./dashboard/violin": {
+      "types": "./dist/dashboard/violin.d.ts",
+      "import": "./dist/dashboard/violin.js"
+    },
+    "./dashboard/violin.css": "./styles/tooltip.css",
+    "./cartesian.css": "./styles/tooltip.css",
+    "./heatmap.css": "./styles/tooltip.css",
+    "./dashboard.css": "./styles/tooltip.css",
+    "./ohlc.css": "./styles/tooltip.css",
+    "./legend.css": "./styles/tooltip.css",
+    "./legend": {
+      "types": "./dist/legend.d.ts",
+      "import": "./dist/legend.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -b",
+    "prepack": "npm run build",
+    "prebuild": "node ../../scripts/check-source.mjs && node ../../scripts/clean-dist.mjs",
+    "test": "tsc -b && vitest run --root ../.. packages/cartesian/test --maxWorkers=2",
+    "check:source": "node ../../scripts/check-source.mjs",
+    "pretest": "node ../../scripts/check-source.mjs",
+    "postbuild": "node ../../scripts/check-source.mjs --output"
+  },
+  "dependencies": {
+    "@fae-suite/core": "^0.1.0",
+    "@fae-suite/charts-core": "0.1.0"
+  },
+  "types": "./dist/index.d.ts"
+}
