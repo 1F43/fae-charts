@@ -187,4 +187,4 @@ customElements.define('price-chart', PriceChart);
 
 </details>
 
-[API reference](https://github.com/1F43/fae-suite-showcase/blob/main/charts/cartesian.md) · [Examples](https://github.com/1F43/fae-suite-showcase/blob/main/charts/docs/candlesticks.md) · [MIT](LICENSE)
+[Plot a series](https://1f43.github.io/fae-suite-showcase/charts/#plot-a-series) · [Candlestick example](https://1f43.github.io/fae-suite-showcase/charts/candlesticks/) · [MIT](LICENSE)

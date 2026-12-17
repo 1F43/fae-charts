@@ -12,7 +12,7 @@ Interactive charts for dashboards, time series and 3D data.
 
 ## Install
 
-Use Cartesian for the [line chart](https://github.com/1F43/fae-suite-showcase/blob/main/charts/docs/index.md) below or Spatial for a [3D scatter plot](https://github.com/1F43/fae-suite-showcase/blob/main/charts/docs/spatial.md). Both install Charts Core automatically. Add Core directly if you import its buffers, scales or interaction tools.
+Use Cartesian for the [line chart](https://1f43.github.io/fae-suite-showcase/charts/line-area/) below or Spatial for a [3D scatter plot](https://1f43.github.io/fae-suite-showcase/charts/spatial/). Both install Charts Core automatically. Add Core directly if you import its buffers, scales or interaction tools.
 
 | npm | pnpm | Yarn | Bun |
 | --- | --- | --- | --- |

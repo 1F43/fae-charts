@@ -147,4 +147,4 @@ customElements.define('latest-reading', LatestReading);
 
 </details>
 
-[API reference](https://github.com/1F43/fae-suite-showcase/blob/main/charts/core.md) · [Examples](https://github.com/1F43/fae-suite-showcase/blob/main/charts/docs/index.md) · [MIT](LICENSE)
+[Interaction tools](https://1f43.github.io/fae-suite-showcase/charts/#box-zoom-brush-and-lasso) · [Examples](https://1f43.github.io/fae-suite-showcase/charts/#explore-the-examples) · [MIT](LICENSE)

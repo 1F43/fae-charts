@@ -187,7 +187,7 @@ customElements.define('scan-chart', ScanChart);
 
 </details>
 
-[Spatial scatter guide](https://github.com/1F43/fae-suite-showcase/blob/main/charts/docs/spatial.md)
+[Spatial scatter guide](https://1f43.github.io/fae-suite-showcase/charts/spatial/)
 
 ## License
 
