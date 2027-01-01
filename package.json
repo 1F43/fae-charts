@@ -21,10 +21,10 @@
     "packages/*"
   ],
   "scripts": {
-    "build": "npm run build -w @fae-suite/charts-core && npm run build -w @fae-suite/charts-cartesian && npm run build -w @fae-suite/charts-spatial",
+    "build": "node scripts/sync-packages.mjs && npm run build -w @fae-suite/charts-core && npm run build -w @fae-suite/charts-cartesian && npm run build -w @fae-suite/charts-spatial",
     "test": "npm run build && node --test test/*.test.mjs && vitest run --maxWorkers=2",
     "test:browser": "npm run build && node test/browser.mjs",
-    "typecheck": "npm run build -w @fae-suite/charts-core && tsc --noEmit -p packages/cartesian && tsc --noEmit -p packages/spatial",
+    "typecheck": "node scripts/sync-packages.mjs && npm run build -w @fae-suite/charts-core && tsc --noEmit -p packages/cartesian && tsc --noEmit -p packages/spatial",
     "check:package": "npm run build && node test/package.mjs",
     "check:source": "node scripts/check-source.mjs",
     "prebuild": "node scripts/sync-versions.mjs --check && node scripts/check-source.mjs",
