@@ -70,7 +70,7 @@
     }
   },
   "scripts": {
-    "build": "node ../../scripts/sync-packages.mjs && tsc -b",
+    "build": "tsc -b",
     "prepack": "npm run build",
     "prebuild": "node ../../scripts/check-source.mjs && node ../../scripts/clean-dist.mjs",
     "test": "tsc -b && vitest run --root ../.. packages/spatial/test --maxWorkers=2",
